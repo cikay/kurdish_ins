@@ -1,8 +1,9 @@
 # kurdish-ins
 
 Instruction-tuning data for Kurmanji Kurdish, built from the Kurmanji (`kmr_Latn`) subsets
-of [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) and
-[kurdish-theses-yok](https://huggingface.co/datasets/muzaffercky/kurdish-theses-yok).
+of [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2),
+[kurdish-theses-yok](https://huggingface.co/datasets/muzaffercky/kurdish-theses-yok), and
+[kurdish-ins](https://huggingface.co/datasets/muzaffercky/kurdish-ins).
 
 The pipeline is built one stage at a time. So far it has two stages, `classify` and
 `instruction-gen`.
@@ -214,8 +215,8 @@ learns to write them:
 
 | Step | What |
 |---|---|
-| Replace | Letters whose correct form is certain (`replacements`): `þ Þ` → `ş Ş` (Turkish text read in the wrong code page), `ÅŸ` → `ş` (UTF-8 decoded twice), `ș Ș` → `ş Ş` and `ҫ Ҫ` → `ç Ç` (Romanian and Cyrillic look-alikes), `ȇ ȋ ȗ` → `ê î û` |
-| Drop | A pair whose question or answer matches one of `drop_patterns`: garbling with no single correct form, such as `Ģ ġ Ġ` from the thesis PDFs (`ġ` is sometimes a broken `ş`, sometimes a real transliteration letter), broken quotation marks, subscript footnote numbers, font symbols, Kurmanji typed with Turkish `ı` (`jı`, `bı`), and `ý Ý ð`, which are also real letters in Czech and Icelandic names |
+| Replace | Letters whose correct form is certain (`replacements`): `þ Þ` → `ş Ş` (Turkish text read in the wrong code page), `ÅŸ` → `ş` (UTF-8 decoded twice), `ș Ș` → `ş Ş` and [...] |
+| Drop | A pair whose question or answer matches one of `drop_patterns`: garbling with no single correct form, such as `Ģ ġ Ġ` from the thesis PDFs (`ġ` is sometimes a broken `ş`, sometimes a real transliteration letter), broken quotation marks, subscript footnote numbers, font symbols, Kurmanji typed with Turkish `ı` (`ı`, `İ`), and `ö ü Ğ`, which are also real letters in Czech and Icelandic names |
 
 The question, the answer and the context get the same replacements, so every answer is
 still a verbatim copy of its context. The context is not checked for drops: it is not the
@@ -251,5 +252,5 @@ kurdish_ins/
   logs.py              logging setup
 modal_app/app.py       runs stages on Modal
 scripts/               standalone tools
-tests/
+ tests/
 ```
