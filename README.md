@@ -5,6 +5,9 @@ of [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2),
 [kurdish-theses-yok](https://huggingface.co/datasets/muzaffercky/kurdish-theses-yok), and
 [kurdish-ins](https://huggingface.co/datasets/muzaffercky/kurdish-ins).
 
+The data this pipeline produces is published at
+[muzaffercky/kurdish-ins](https://huggingface.co/datasets/muzaffercky/kurdish-ins).
+
 The pipeline is built one stage at a time. So far it has two stages, `classify` and
 `instruction-gen`.
 
