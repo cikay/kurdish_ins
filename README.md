@@ -4,6 +4,9 @@ Instruction-tuning data for Kurmanji Kurdish, built from the Kurmanji (`kmr_Latn
 of [FineWeb2](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) and
 [kurdish-theses-yok](https://huggingface.co/datasets/muzaffercky/kurdish-theses-yok).
 
+The data this pipeline produces is published at
+[muzaffercky/kurdish-ins](https://huggingface.co/datasets/muzaffercky/kurdish-ins).
+
 The pipeline is built one stage at a time. So far it has two stages, `classify` and
 `instruction-gen`.
 
